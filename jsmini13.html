@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 Mini Projects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .project-container {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .project-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .project-title h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .project-title p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* ============ MINI PROJECT 1: E-Commerce Product Catalog ============ */
+        #project1 .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        #project1 .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #project1 .control-group label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        #project1 select, #project1 input[type="number"] {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        #project1 select:focus, #project1 input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        #project1 .btn {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        #project1 .btn:hover {
+            background: #5a6fd6;
+        }
+
+        #project1 .btn-reset {
+            background: #6c757d;
+        }
+
+        #project1 .btn-reset:hover {
+            background: #5a6268;
+        }
+
+        #project1 .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        #project1 .product-card {
+            background: #fff;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        #project1 .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+
+        #project1 .product-image {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        #project1 .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        #project1 .product-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #e9ecef;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        #project1 .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        /* Modal Styles */
+        #project1 .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        #project1 .modal.active {
+            display: flex;
+        }
+
+        #project1 .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        #project1 .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        #project1 .modal-close:hover {
+            color: #333;
+        }
+
+        #project1 .modal-image {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        #project1 .modal-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        #project1 .modal-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        #project1 .modal-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        #project1 .modal-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        #project1 .no-products {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        /* ============ MINI PROJECT 2: Movie Search App ============ */
+        #project2 .search-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        #project2 .search-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        #project2 .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        #project2 .search-btn {
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #project2 .search-btn:hover {
+            background: #5a6fd6;
+        }
+
+        #project2 .movie-result {
+            display: none;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        #project2 .movie-result.active {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        #project2 .movie-poster {
+            width: 200px;
+            min-height: 300px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #project2 .movie-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #project2 .movie-poster .no-poster {
+            font-size: 4rem;
+            color: #999;
+        }
+
+        #project2 .movie-info {
+            flex: 1;
+            padding: 20px;
+            min-width: 250px;
+        }
+
+        #project2 .movie-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        #project2 .movie-year {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        #project2 .movie-details {
+            margin-bottom: 15px;
+        }
+
+        #project2 .movie-details p {
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        #project2 .movie-details strong {
+            color: #333;
+        }
+
+        #project2 .movie-plot {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        #project2 .error-message {
+            text-align: center;
+            padding: 30px;
+            color: #dc3545;
+            font-size: 1.1rem;
+        }
+
+        #project2 .loading {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+
+        #project2 .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #667eea;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ============ MINI PROJECT 3: Weather App ============ */
+        #project3 .weather-search {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        #project3 .weather-input {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        #project3 .weather-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        #project3 .weather-btn {
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        #project3 .weather-btn:hover {
+            background: #5a6fd6;
+        }
+
+        #project3 .weather-card {
+            max-width: 400px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            text-align: center;
+            display: none;
+        }
+
+        #project3 .weather-card.active {
+            display: block;
+        }
+
+        #project3 .weather-city {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        #project3 .weather-country {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        #project3 .weather-icon {
+            font-size: 5rem;
+            margin-bottom: 10px;
+        }
+
+        #project3 .weather-temp {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        #project3 .weather-desc {
+            font-size: 1.2rem;
+            text-transform: capitalize;
+            margin-bottom: 20px;
+        }
+
+        #project3 .weather-details {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        #project3 .weather-detail {
+            text-align: center;
+        }
+
+        #project3 .weather-detail-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        #project3 .weather-detail-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        #project3 .weather-error {
+            text-align: center;
+            color: #dc3545;
+            padding: 20px;
+        }
+
+        /* ============ MINI PROJECT 4: Employee Management System ============ */
+        #project4 .employee-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        #project4 .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        #project4 .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        #project4 .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        #project4 .form-group input, #project4 .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        #project4 .form-group input:focus, #project4 .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        #project4 .add-btn {
+            padding: 12px 30px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        #project4 .add-btn:hover {
+            background: #218838;
+        }
+
+        #project4 .employee-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        #project4 .employee-table th,
+        #project4 .employee-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #project4 .employee-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        #project4 .employee-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        #project4 .delete-btn {
+            padding: 6px 15px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        #project4 .delete-btn:hover {
+            background: #c82333;
+        }
+
+        #project4 .no-employees {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+
+        /* ============ MINI PROJECT 5: Crypto Tracker ============ */
+        #project5 .crypto-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        #project5 .last-updated {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        #project5 .refresh-btn {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #project5 .refresh-btn:hover {
+            background: #5a6fd6;
+        }
+
+        #project5 .crypto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        #project5 .crypto-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        #project5 .crypto-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        #project5 .crypto-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        #project5 .crypto-info {
+            flex: 1;
+        }
+
+        #project5 .crypto-name {
+            font-weight: 700;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        #project5 .crypto-symbol {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        #project5 .crypto-price-info {
+            text-align: right;
+        }
+
+        #project5 .crypto-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        #project5 .crypto-change {
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        #project5 .crypto-change.positive {
+            background: #d4edda;
+            color: #28a745;
+        }
+
+        #project5 .crypto-change.negative {
+            background: #f8d7da;
+            color: #dc3545;
+        }
+
+        #project5 .crypto-loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        #project5 .crypto-error {
+            text-align: center;
+            padding: 30px;
+            color: #dc3545;
+        }
+
+        /* ============ MINI PROJECT 6: Country Explorer ============ */
+        #project6 .country-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: center;
+        }
+
+        #project6 .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        #project6 .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        #project6 .country-select {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+
+        #project6 .country-select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        #project6 .country-card {
+            display: none;
+            max-width: 500px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        #project6 .country-card.active {
+            display: block;
+        }
+
+        #project6 .country-flag {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #667eea;
+        }
+
+        #project6 .country-info {
+            padding: 25px;
+        }
+
+        #project6 .country-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        #project6 .country-native {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        #project6 .country-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        #project6 .country-detail {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        #project6 .country-detail-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        #project6 .country-detail-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        #project6 .country-detail-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        #project6 .country-loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        #project6 .country-error {
+            text-align: center;
+            padding: 30px;
+            color: #dc3545;
+        }
+
+        #project6 .country-placeholder {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        #project6 .country-placeholder-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ MINI PROJECT 1: E-Commerce Product Catalog ============ -->
+    <div class="project-container" id="project1">
+        <div class="project-title">
+            <h2>Mini Project 1: E-Commerce Product Catalog</h2>
+            <p>Browse products with filtering and sorting features</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="categoryFilter">Category:</label>
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Home">Home</option>
+                    <option value="Accessories">Accessories</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="maxPrice">Max Price: $</label>
+                <input type="number" id="maxPrice" placeholder="e.g., 500" min="0">
+            </div>
+
+            <div class="control-group">
+                <label for="sortBy">Sort By:</label>
+                <select id="sortBy">
+                    <option value="default">Default</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name-az">Name: A to Z</option>
+                    <option value="name-za">Name: Z to A</option>
+                </select>
+            </div>
+
+            <button class="btn btn-reset" onclick="resetFilters()">Reset Filters</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be loaded here -->
+        </div>
+
+        <!-- Product Detail Modal -->
+        <div class="modal" id="productModal">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+                <div class="modal-image" id="modalImage"></div>
+                <div class="modal-name" id="modalName"></div>
+                <div class="modal-category" id="modalCategory"></div>
+                <div class="modal-price" id="modalPrice"></div>
+                <div class="modal-description" id="modalDescription"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ MINI PROJECT 2: Movie Search App ============ -->
+    <div class="project-container" id="project2">
+        <div class="project-title">
+            <h2>Movie Search</h2>
+            <p>Fetches movie details from an API based on user input</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-input" id="movieInput" placeholder="Enter movie title">
+            <button class="search-btn" id="searchBtn">Search</button>
+        </div>
+
+        <div id="movieOutput">
+            <!-- Movie result will be displayed here -->
+        </div>
+    </div>
+
+    <!-- ============ MINI PROJECT 3: Weather App ============ -->
+    <div class="project-container" id="project3">
+        <div class="project-title">
+            <h2>Mini Project 3: Weather App</h2>
+            <p>Get current weather information for any city</p>
+        </div>
+
+        <div class="weather-search">
+            <input type="text" class="weather-input" id="cityInput" placeholder="Enter city name">
+            <button class="weather-btn" id="weatherBtn">Get Weather</button>
+        </div>
+
+        <div id="weatherOutput">
+            <!-- Weather data will be displayed here -->
+        </div>
+    </div>
+
+    <!-- ============ MINI PROJECT 4: Employee Management System ============ -->
+    <div class="project-container" id="project4">
+        <div class="project-title">
+            <h2>Mini Project 4: Employee Management System</h2>
+            <p>Manage employees - Add, View, and Delete</p>
+        </div>
+
+        <div class="employee-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="empName">Name</label>
+                    <input type="text" id="empName" placeholder="Enter name">
+                </div>
+                <div class="form-group">
+                    <label for="empEmail">Email</label>
+                    <input type="email" id="empEmail" placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                    <label for="empDept">Department</label>
+                    <select id="empDept">
+                        <option value="">Select Department</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="HR">HR</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Sales">Sales</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="empPosition">Position</label>
+                    <input type="text" id="empPosition" placeholder="Enter position">
+                </div>
+                <div class="form-group">
+                    <label for="empSalary">Salary ($)</label>
+                    <input type="number" id="empSalary" placeholder="Enter salary">
+                </div>
+            </div>
+            <button class="add-btn" onclick="addEmployee()">Add Employee</button>
+        </div>
+
+        <div id="employeeList">
+            <!-- Employee table will be displayed here -->
+        </div>
+    </div>
+
+    <!-- ============ MINI PROJECT 5: Crypto Tracker ============ -->
+    <div class="project-container" id="project5">
+        <div class="project-title">
+            <h2>Mini Project 5: Crypto Tracker</h2>
+            <p>Live cryptocurrency prices - Auto-refreshes every 60 seconds</p>
+        </div>
+
+        <div class="crypto-header">
+            <span class="last-updated" id="lastUpdated">Last updated: --</span>
+            <button class="refresh-btn" onclick="fetchCryptoData()">Refresh Now</button>
+        </div>
+
+        <div class="crypto-grid" id="cryptoGrid">
+            <!-- Crypto cards will be displayed here -->
+        </div>
+    </div>
+
+    <!-- ============ MINI PROJECT 6: Country Explorer ============ -->
+    <div class="project-container" id="project6">
+        <div class="project-title">
+            <h2>Mini Project 6: Country Explorer</h2>
+            <p>Explore countries - Search or select to view details</p>
+        </div>
+
+        <div class="country-controls">
+            <input type="text" class="search-box" id="countrySearch" placeholder="Search countries by name...">
+            <select class="country-select" id="countrySelect">
+                <option value="">-- Select a Country --</option>
+            </select>
+        </div>
+
+        <div id="countryOutput">
+            <div class="country-placeholder">
+                <div class="country-placeholder-icon">🌍</div>
+                <p>Search or select a country to explore its details</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ MINI PROJECT 1: E-Commerce Product Catalog ============
+        let allProducts = [];
+
+        // Fetch products from JSON file
+        async function fetchProducts() {
+            try {
+                const response = await fetch('products.json');
+                if (!response.ok) throw new Error('Failed to fetch products');
+                allProducts = await response.json();
+                displayProducts(allProducts);
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('productsGrid').innerHTML =
+                    '<div class="no-products">Error loading products. Make sure products.json exists.</div>';
+            }
+        }
+
+        // Display products in the grid
+        function displayProducts(products) {
+            const grid = document.getElementById('productsGrid');
+
+            if (products.length === 0) {
+                grid.innerHTML = '<div class="no-products">No products found matching your criteria.</div>';
+                return;
+            }
+
+            grid.innerHTML = products.map(product => `
+                <div class="product-card" onclick="showProductDetail(${product.id})">
+                    <div class="product-image">${product.image}</div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-category">${product.category}</div>
+                    <div class="product-price">$${product.price.toFixed(2)}</div>
+                </div>
+            `).join('');
+        }
+
+        // Filter and sort products
+        function filterAndSortProducts() {
+            const category = document.getElementById('categoryFilter').value;
+            const maxPrice = document.getElementById('maxPrice').value;
+            const sortBy = document.getElementById('sortBy').value;
+
+            let filtered = [...allProducts];
+
+            // Filter by category
+            if (category !== 'all') {
+                filtered = filtered.filter(p => p.category === category);
+            }
+
+            // Filter by max price
+            if (maxPrice && !isNaN(maxPrice)) {
+                filtered = filtered.filter(p => p.price <= parseFloat(maxPrice));
+            }
+
+            // Sort products
+            switch (sortBy) {
+                case 'price-low':
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name-az':
+                    filtered.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'name-za':
+                    filtered.sort((a, b) => b.name.localeCompare(a.name));
+                    break;
+            }
+
+            displayProducts(filtered);
+        }
+
+        // Reset all filters
+        function resetFilters() {
+            document.getElementById('categoryFilter').value = 'all';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('sortBy').value = 'default';
+            displayProducts(allProducts);
+        }
+
+        // Show product detail modal
+        function showProductDetail(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modalImage').textContent = product.image;
+            document.getElementById('modalName').textContent = product.name;
+            document.getElementById('modalCategory').textContent = product.category;
+            document.getElementById('modalPrice').textContent = `$${product.price.toFixed(2)}`;
+            document.getElementById('modalDescription').textContent = product.description;
+
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Event listeners for filters
+        document.getElementById('categoryFilter').addEventListener('change', filterAndSortProducts);
+        document.getElementById('maxPrice').addEventListener('input', filterAndSortProducts);
+        document.getElementById('sortBy').addEventListener('change', filterAndSortProducts);
+
+        // Initialize
+        fetchProducts();
+
+        // ============ MINI PROJECT 2: Movie Search App ============
+        const OMDB_API_KEY = '4a3b711b'; // Free API key for demo
+
+        // Search movie function
+        async function searchMovie() {
+            const movieTitle = document.getElementById('movieInput').value.trim();
+            const outputDiv = document.getElementById('movieOutput');
+
+            if (!movieTitle) {
+                outputDiv.innerHTML = '<div class="error-message">Please enter a movie title</div>';
+                return;
+            }
+
+            // Show loading state
+            outputDiv.innerHTML = '<div class="loading">Searching for movie</div>';
+
+            try {
+                const response = await fetch(`https://www.omdbapi.com/?t=${encodeURIComponent(movieTitle)}&apikey=${OMDB_API_KEY}`);
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const data = await response.json();
+
+                if (data.Response === 'False') {
+                    outputDiv.innerHTML = `<div class="error-message">${data.Error || 'Movie not found'}</div>`;
+                    return;
+                }
+
+                displayMovie(data);
+            } catch (error) {
+                console.error('Error:', error);
+                outputDiv.innerHTML = '<div class="error-message">Error fetching movie data. Please try again.</div>';
+            }
+        }
+
+        // Display movie details
+        function displayMovie(movie) {
+            const outputDiv = document.getElementById('movieOutput');
+
+            const posterHTML = movie.Poster && movie.Poster !== 'N/A'
+                ? `<img src="${movie.Poster}" alt="${movie.Title} Poster">`
+                : '<div class="no-poster">🎬</div>';
+
+            outputDiv.innerHTML = `
+                <div class="movie-result active">
+                    <div class="movie-poster">
+                        ${posterHTML}
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-title">${movie.Title}</div>
+                        <span class="movie-year">${movie.Year}</span>
+                        <div class="movie-details">
+                            <p><strong>Genre:</strong> ${movie.Genre || 'N/A'}</p>
+                            <p><strong>Director:</strong> ${movie.Director || 'N/A'}</p>
+                            <p><strong>Actors:</strong> ${movie.Actors || 'N/A'}</p>
+                            <p><strong>Rating:</strong> ${movie.imdbRating || 'N/A'} / 10</p>
+                        </div>
+                        <p class="movie-plot">${movie.Plot || 'No plot available'}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Event listeners for Movie Search
+        document.getElementById('searchBtn').addEventListener('click', searchMovie);
+        document.getElementById('movieInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchMovie();
+        });
+
+        // ============ MINI PROJECT 3: Weather App ============
+        const WEATHER_API_KEY = 'bd5e378503939ddaee76f12ad7a97608'; // Free OpenWeatherMap API key
+
+        async function getWeather() {
+            const city = document.getElementById('cityInput').value.trim();
+            const outputDiv = document.getElementById('weatherOutput');
+
+            if (!city) {
+                outputDiv.innerHTML = '<div class="weather-error">Please enter a city name</div>';
+                return;
+            }
+
+            outputDiv.innerHTML = '<div class="weather-error">Loading...</div>';
+
+            try {
+                const response = await fetch(
+                    `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${WEATHER_API_KEY}&units=metric`
+                );
+
+                if (!response.ok) {
+                    throw new Error('City not found');
+                }
+
+                const data = await response.json();
+                displayWeather(data);
+            } catch (error) {
+                outputDiv.innerHTML = '<div class="weather-error">City not found. Please try again.</div>';
+            }
+        }
+
+        function getWeatherIcon(code) {
+            const icons = {
+                '01': '☀️', '02': '⛅', '03': '☁️', '04': '☁️',
+                '09': '🌧️', '10': '🌦️', '11': '⛈️', '13': '❄️', '50': '🌫️'
+            };
+            return icons[code.substring(0, 2)] || '🌡️';
+        }
+
+        function displayWeather(data) {
+            const outputDiv = document.getElementById('weatherOutput');
+            const icon = getWeatherIcon(data.weather[0].icon);
+
+            outputDiv.innerHTML = `
+                <div class="weather-card active">
+                    <div class="weather-city">${data.name}</div>
+                    <div class="weather-country">${data.sys.country}</div>
+                    <div class="weather-icon">${icon}</div>
+                    <div class="weather-temp">${Math.round(data.main.temp)}°C</div>
+                    <div class="weather-desc">${data.weather[0].description}</div>
+                    <div class="weather-details">
+                        <div class="weather-detail">
+                            <div class="weather-detail-label">Humidity</div>
+                            <div class="weather-detail-value">${data.main.humidity}%</div>
+                        </div>
+                        <div class="weather-detail">
+                            <div class="weather-detail-label">Wind</div>
+                            <div class="weather-detail-value">${data.wind.speed} m/s</div>
+                        </div>
+                        <div class="weather-detail">
+                            <div class="weather-detail-label">Feels Like</div>
+                            <div class="weather-detail-value">${Math.round(data.main.feels_like)}°C</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Weather event listeners
+        document.getElementById('weatherBtn').addEventListener('click', getWeather);
+        document.getElementById('cityInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') getWeather();
+        });
+
+        // ============ MINI PROJECT 4: Employee Management System ============
+        let employees = [];
+
+        // Fetch employees from JSON file
+        async function fetchEmployees() {
+            try {
+                const response = await fetch('employees.json');
+                if (!response.ok) throw new Error('Failed to fetch');
+                employees = await response.json();
+                displayEmployees();
+            } catch (error) {
+                // If file doesn't exist or error, start with empty array
+                employees = [];
+                displayEmployees();
+            }
+        }
+
+        function displayEmployees() {
+            const listDiv = document.getElementById('employeeList');
+
+            if (employees.length === 0) {
+                listDiv.innerHTML = '<div class="no-employees">No employees found. Add your first employee above.</div>';
+                return;
+            }
+
+            listDiv.innerHTML = `
+                <table class="employee-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Position</th>
+                            <th>Salary</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${employees.map(emp => `
+                            <tr>
+                                <td>${emp.id}</td>
+                                <td>${emp.name}</td>
+                                <td>${emp.email}</td>
+                                <td>${emp.department}</td>
+                                <td>${emp.position}</td>
+                                <td>$${emp.salary.toLocaleString()}</td>
+                                <td><button class="delete-btn" onclick="deleteEmployee(${emp.id})">Delete</button></td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function addEmployee() {
+            const name = document.getElementById('empName').value.trim();
+            const email = document.getElementById('empEmail').value.trim();
+            const department = document.getElementById('empDept').value;
+            const position = document.getElementById('empPosition').value.trim();
+            const salary = document.getElementById('empSalary').value;
+
+            if (!name || !email || !department || !position || !salary) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const newEmployee = {
+                id: employees.length > 0 ? Math.max(...employees.map(e => e.id)) + 1 : 1,
+                name,
+                email,
+                department,
+                position,
+                salary: parseInt(salary)
+            };
+
+            employees.push(newEmployee);
+            displayEmployees();
+
+            // Clear form
+            document.getElementById('empName').value = '';
+            document.getElementById('empEmail').value = '';
+            document.getElementById('empDept').value = '';
+            document.getElementById('empPosition').value = '';
+            document.getElementById('empSalary').value = '';
+        }
+
+        function deleteEmployee(id) {
+            if (confirm('Are you sure you want to delete this employee?')) {
+                employees = employees.filter(emp => emp.id !== id);
+                displayEmployees();
+            }
+        }
+
+        // Initialize Employee System
+        fetchEmployees();
+
+        // ============ MINI PROJECT 5: Crypto Tracker ============
+        async function fetchCryptoData() {
+            const grid = document.getElementById('cryptoGrid');
+            grid.innerHTML = '<div class="crypto-loading">Loading cryptocurrency data...</div>';
+
+            try {
+                const response = await fetch(
+                    'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1&sparkline=false&price_change_percentage=24h'
+                );
+
+                if (!response.ok) throw new Error('Failed to fetch');
+
+                const data = await response.json();
+                displayCryptoData(data);
+                updateLastUpdated();
+            } catch (error) {
+                grid.innerHTML = '<div class="crypto-error">Failed to fetch crypto data. Please try again later.</div>';
+            }
+        }
+
+        function displayCryptoData(cryptos) {
+            const grid = document.getElementById('cryptoGrid');
+
+            grid.innerHTML = cryptos.map(crypto => {
+                const changeClass = crypto.price_change_percentage_24h >= 0 ? 'positive' : 'negative';
+                const changeSymbol = crypto.price_change_percentage_24h >= 0 ? '+' : '';
+
+                return `
+                    <div class="crypto-card">
+                        <img src="${crypto.image}" alt="${crypto.name}" class="crypto-icon">
+                        <div class="crypto-info">
+                            <div class="crypto-name">${crypto.name}</div>
+                            <div class="crypto-symbol">${crypto.symbol}</div>
+                        </div>
+                        <div class="crypto-price-info">
+                            <div class="crypto-price">$${crypto.current_price.toLocaleString()}</div>
+                            <div class="crypto-change ${changeClass}">
+                                ${changeSymbol}${crypto.price_change_percentage_24h.toFixed(2)}%
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateLastUpdated() {
+            const now = new Date();
+            document.getElementById('lastUpdated').textContent =
+                `Last updated: ${now.toLocaleTimeString()}`;
+        }
+
+        // Initialize Crypto Tracker
+        fetchCryptoData();
+
+        // Auto-refresh every 60 seconds
+        setInterval(fetchCryptoData, 60000);
+
+        // ============ MINI PROJECT 6: Country Explorer ============
+        let allCountries = [];
+
+        // Fetch all countries data
+        async function fetchCountries() {
+            const outputDiv = document.getElementById('countryOutput');
+            outputDiv.innerHTML = '<div class="country-loading">Loading countries...</div>';
+
+            try {
+                const response = await fetch('https://restcountries.com/v3.1/all');
+                if (!response.ok) throw new Error('Failed to fetch');
+
+                allCountries = await response.json();
+                // Sort countries alphabetically
+                allCountries.sort((a, b) => a.name.common.localeCompare(b.name.common));
+
+                populateCountryDropdown(allCountries);
+                outputDiv.innerHTML = `
+                    <div class="country-placeholder">
+                        <div class="country-placeholder-icon">🌍</div>
+                        <p>Search or select a country to explore its details</p>
+                    </div>
+                `;
+            } catch (error) {
+                outputDiv.innerHTML = '<div class="country-error">Failed to load countries. Please refresh the page.</div>';
+            }
+        }
+
+        // Populate dropdown with countries
+        function populateCountryDropdown(countries) {
+            const select = document.getElementById('countrySelect');
+            select.innerHTML = '<option value="">-- Select a Country --</option>';
+
+            countries.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country.cca3;
+                option.textContent = country.name.common;
+                select.appendChild(option);
+            });
+        }
+
+        // Filter countries by search term
+        function filterCountries() {
+            const searchTerm = document.getElementById('countrySearch').value.toLowerCase().trim();
+
+            if (!searchTerm) {
+                populateCountryDropdown(allCountries);
+                return;
+            }
+
+            const filtered = allCountries.filter(country =>
+                country.name.common.toLowerCase().includes(searchTerm)
+            );
+
+            populateCountryDropdown(filtered);
+
+            // If only one match, auto-select it
+            if (filtered.length === 1) {
+                document.getElementById('countrySelect').value = filtered[0].cca3;
+                displayCountry(filtered[0].cca3);
+            }
+        }
+
+        // Display country details
+        function displayCountry(countryCode) {
+            if (!countryCode) {
+                document.getElementById('countryOutput').innerHTML = `
+                    <div class="country-placeholder">
+                        <div class="country-placeholder-icon">🌍</div>
+                        <p>Search or select a country to explore its details</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const country = allCountries.find(c => c.cca3 === countryCode);
+            if (!country) return;
+
+            const nativeName = country.name.nativeName
+                ? Object.values(country.name.nativeName)[0]?.common || country.name.common
+                : country.name.common;
+
+            const capital = country.capital ? country.capital[0] : 'N/A';
+            const population = country.population.toLocaleString();
+            const region = country.region || 'N/A';
+            const subregion = country.subregion || '';
+            const currencies = country.currencies
+                ? Object.values(country.currencies).map(c => `${c.name} (${c.symbol || ''})`).join(', ')
+                : 'N/A';
+            const languages = country.languages
+                ? Object.values(country.languages).join(', ')
+                : 'N/A';
+
+            document.getElementById('countryOutput').innerHTML = `
+                <div class="country-card active">
+                    <img src="${country.flags.svg || country.flags.png}" alt="${country.name.common} Flag" class="country-flag">
+                    <div class="country-info">
+                        <div class="country-name">${country.name.common}</div>
+                        <div class="country-native">${nativeName}</div>
+                        <div class="country-details">
+                            <div class="country-detail">
+                                <div class="country-detail-icon">🏛️</div>
+                                <div class="country-detail-label">Capital</div>
+                                <div class="country-detail-value">${capital}</div>
+                            </div>
+                            <div class="country-detail">
+                                <div class="country-detail-icon">🌍</div>
+                                <div class="country-detail-label">Region</div>
+                                <div class="country-detail-value">${region}${subregion ? ` (${subregion})` : ''}</div>
+                            </div>
+                            <div class="country-detail">
+                                <div class="country-detail-icon">👥</div>
+                                <div class="country-detail-label">Population</div>
+                                <div class="country-detail-value">${population}</div>
+                            </div>
+                            <div class="country-detail">
+                                <div class="country-detail-icon">💰</div>
+                                <div class="country-detail-label">Currency</div>
+                                <div class="country-detail-value">${currencies}</div>
+                            </div>
+                            <div class="country-detail">
+                                <div class="country-detail-icon">🗣️</div>
+                                <div class="country-detail-label">Languages</div>
+                                <div class="country-detail-value">${languages}</div>
+                            </div>
+                            <div class="country-detail">
+                                <div class="country-detail-icon">📍</div>
+                                <div class="country-detail-label">Country Code</div>
+                                <div class="country-detail-value">${country.cca3}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Event listeners for Country Explorer
+        document.getElementById('countrySearch').addEventListener('input', filterCountries);
+        document.getElementById('countrySelect').addEventListener('change', function() {
+            displayCountry(this.value);
+        });
+
+        // Initialize Country Explorer
+        fetchCountries();
+    </script>
+
+</body>
+</html>
